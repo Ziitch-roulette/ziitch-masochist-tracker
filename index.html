@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0b15">
 <meta name="description" content="Browse Ziitch’s Master Duel Masochist Accelerated Edition collection and build a deck for the series.">
 <title>Ziitch · Master Duel Masochist</title>
-<meta name="ziitch-viewer" content="2.6.2">
+<meta name="ziitch-viewer" content="2.7.0">
 <link rel="stylesheet" href="./type.css" media="print" onload="this.media='all'">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9Ii43NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZGRjZmYiLz48c3RvcCBvZmZzZXQ9Ii40NiIgc3RvcC1jb2xvcj0iI2FlNzNmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZhMzVlZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3YpIiBkPSJNOCA0aDQzTDIxIDMxbDExLTJMMCA0OGw3LTE1TDMwIDEzSDNaIi8+CjxwYXRoIGZpbGw9InVybCgjdikiIGQ9Im0yMiAzNiAyNi0xNy0xMyAxNGgxMWwtNiAxMEgxMFoiLz4KPHBhdGggZmlsbD0iI2Y0ZWJmZiIgZD0iTTkgNGg0MmwtOCAzSDd6Ii8+Cjwvc3ZnPgo=">
 <style>:root{font:16px/1.5 Inter,system-ui,sans-serif;color-scheme:dark;--bg:#090a11;--panel:#13141f;--muted:#b5b4cd;--line:#2a2b3c;--purple:#be9aff;--gap:20px;color:#f7f6ff;background:var(--bg)}
@@ -471,6 +471,111 @@ dialog.viewer-preview{width:min(1450px,96vw);max-width:96vw;max-height:96dvh}
 }
 @media(max-width:1000px){.frame-edge{display:none}}
 @media(min-width:1611px) and (max-height:740px){.frame-edge .emblem-case{width:min(72%,22vh)}}
+</style><style>
+/* All presentation and controls are scoped to the reader. */
+.ci-panel,.ci-settings,.ci-demo{--ink:#faf8ff;--mut:#c5bbd9;--vio:#c8abff;--amber:#ffdb8d;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);text-align:left}
+.ci-panel[hidden],.ci-settings button[hidden]{display:none!important}
+.ci-panel,.ci-settings{background:radial-gradient(ellipse 88% 66% at 0 0,#322452,transparent),linear-gradient(138deg,#1b182b,#11111e 74%);border:1px solid #9d7ce8;border-radius:16px;box-shadow:0 18px 46px #03020b99,0 0 0 4px #131021bb,0 0 38px #9f66ff21;color-scheme:dark}
+.ci-panel{position:fixed;inset:auto;z-index:2147483000;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;margin:0;padding:0;outline:none;scrollbar-width:thin;scrollbar-color:#7959a4 #171424}
+.ci-panel:before,.ci-demo:before{content:"";height:3px;display:block;position:absolute;inset:0 0 auto;background:linear-gradient(95deg,#9b70ff,#e2ccff 28%,#eab96e 74%,#805af3)}
+.ci-heading{display:flex;align-items:center;gap:16px;padding:21px 19px 17px}
+.ci-art{position:relative;overflow:hidden;display:grid;place-items:center;width:88px;height:88px;flex:0 0 auto;border-radius:10px;box-shadow:0 0 0 1px #d3b4ff80,0 6px 20px #08051173}
+.ci-art .portrait.owned{position:absolute;inset:0;display:block;width:100%;height:100%;border:none;box-shadow:none;border-radius:0;margin:0}
+.ci-no-picture{font-size:44px;color:#fff5c7;background:radial-gradient(ellipse at 30% 10%,#8251c0,#241645 65%,#181532)}
+.ci-title{min-width:0;flex:1}
+.ci-kicker,.ci-section{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.11em;color:var(--vio);text-transform:uppercase}
+.ci-lock .ci-kicker{padding-right:28px}
+.ci-grade{border-radius:4px;background:#c4c9dc;letter-spacing:.04em;color:#0d0c19;padding:1px 6px;font:bold italic 16px/1.1 Barlow,Impact,sans-serif;white-space:nowrap}
+.ci-grade[data-grade=R]{background:#92d9ff}.ci-grade[data-grade=SR]{background:linear-gradient(140deg,#ffdf77,#fff1c2,#e2ac52)}
+.ci-grade[data-grade=UR]{background:linear-gradient(125deg,#98eeff,#dfb5ff 38%,#ffbad5 64%,#ffe197)}
+.ci-panel h3{font:italic 700 26px/1.05 Barlow,Impact,sans-serif;letter-spacing:.01em;margin:6px 0;text-transform:none;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
+.ci-kind{font-size:13px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+.ci-x{position:absolute;right:10px;top:11px;z-index:5;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#423653;color:#fff;font:400 24px/1 Inter,sans-serif;text-align:center;border:1px solid #6e548f;padding:0;cursor:pointer}
+.ci-stats{display:flex;align-items:center;justify-content:space-between;margin:0 18px;padding:11px 0;border:solid #423751;border-width:1px 0;gap:5px}
+.ci-stats span{display:flex;flex:1;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.1}
+.ci-stats span+span{border-left:1px solid #443755}
+.ci-stats small{font:700 10px/1.2 Inter,sans-serif;letter-spacing:.045em;color:var(--mut)}
+.ci-stats b{font:700 19px/1.1 Barlow,Impact,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.ci-body{padding:16px 19px 18px}
+.ci-section{color:var(--amber);font-size:12px}
+.ci-section:before{content:"";width:8px;height:8px;background:linear-gradient(130deg,#ffdd93 52%,#bc884f 52%);transform:rotate(45deg)}
+.ci-panel .ci-body p,.ci-settings p{margin:7px 0 0;padding:0;color:#f0edf8;font:400 15px/1.55 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.ci-panel summary{font-size:13px;color:var(--vio);cursor:pointer;margin-top:13px}
+.ci-foot{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;background:#0c0a17a6;padding:11px 18px;color:#b8aecf;font-size:12px;border-top:1px solid #3d344f}
+.ci-link{padding:0;background:none;color:#dbc6ff;cursor:pointer;border:none;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.ci-settings{z-index:2147483001;width:min(520px,94vw);max-height:90dvh;overflow:auto;margin:auto;padding:26px}
+.ci-settings::backdrop{background:#03020ed9;backdrop-filter:blur(4px)}
+.ci-settings p{margin:0 0 13px;color:#e6e1f0}
+.ci-settings h2{font:italic 700 34px/1 Barlow,Impact,sans-serif;margin:8px 0 18px;text-transform:uppercase}
+.ci-status{font-size:14px;padding:12px;background:#110e1c;color:#eadbff;border-radius:9px;margin:18px 0}
+.ci-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ci-settings button,.ci-demo button.ci-secondary{font:700 13px/1.3 Inter,system-ui,sans-serif;cursor:pointer;padding:10px 13px;border-radius:8px}
+.ci-primary{background:linear-gradient(135deg,#9165f8,#693ade);border:1px solid #b499ff;color:white}
+.ci-secondary{border:1px solid #66518a;background:#201833;color:#ede3ff}
+.ci-demo{position:relative;overflow:hidden;background:radial-gradient(ellipse 75% 190% at 0 -65%,#512d8490,transparent),linear-gradient(105deg,#1c152f,#121222);border:1px solid #514067;border-radius:14px;padding:19px 21px 20px;margin:0 0 18px}
+.ci-demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ci-demo h2{font:italic 700 29px/1.1 Barlow,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:0 0 4px;color:var(--ink)}
+.ci-demo h2 small{font:700 10px/1.2 Inter,sans-serif;letter-spacing:.12em;vertical-align:middle;margin-left:12px;color:var(--amber)}
+.ci-demo p{color:#d4cbe5;font-size:14px;margin:0}
+.ci-opts{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--vio)}
+[data-ci-rack]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.ci-sample{position:relative;display:flex;align-items:center;gap:12px;padding:11px;color:#fff;background:#100f20ab;border:1px solid #453858;min-width:0;cursor:help;border-radius:10px;transition:.15s;font:600 15px/1.25 Inter,system-ui,sans-serif}
+.ci-sample>span:not(.ci-art){min-width:0}.ci-sample .ci-art{width:55px;height:55px;border-radius:6px}
+.ci-sample b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ci-sample small{font-size:12px;color:var(--vio);font-weight:400;display:block;margin-top:4px}
+.ci-sample:hover,.ci-sample.ci-current,.ci-sample:focus-visible,.ci-demo .ci-secondary:hover,.ci-settings button:hover{border-color:#bc9dfb;background-color:#362655}
+#cards .line[data-ci]{cursor:help}
+[data-ci].ci-current:not(.ci-sample){background-color:#302445!important;box-shadow:inset 3px 0 0 #b891f9}
+[data-ci].ci-ready:not(.ci-sample) .portrait{outline:1.5px solid #ba8df9;outline-offset:2px}
+[data-ci] .portrait{cursor:help}
+.dc .dc-add[aria-disabled=true]{color:#bbb4c8;background:#0d0c15;cursor:default}
+#cards .line:focus-visible,.ci-sample:focus-visible,.ci-settings button:focus-visible,.ci-panel button:focus-visible{outline:2px solid #e2c6ff;outline-offset:-3px}
+@media(max-width:1050px){[data-ci-rack]{grid-template-columns:1fr 1fr}.ci-opts{align-items:flex-end;flex-direction:column;gap:5px;text-align:right}.ci-demo-head{align-items:flex-start}}
+@media(max-width:650px){.ci-demo{padding:16px 14px}.ci-demo-head{display:block}.ci-opts{flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px;text-align:left;gap:8px;font-size:12px}.ci-demo h2{font-size:25px}.ci-demo .ci-secondary{flex:none}.ci-demo [data-ci-rack]{gap:8px;margin-top:10px}.ci-sample{align-items:flex-start;padding:9px;gap:9px;flex-direction:column;font-size:13px}.ci-sample .ci-art{width:39px;height:39px}.ci-sample small{font-size:11px}.ci-heading{gap:13px;padding:20px 14px 14px}.ci-heading .ci-art{width:67px;height:67px}.ci-panel h3{font-size:24px}.ci-panel{max-height:min(77dvh,620px)}.ci-stats{margin:0 12px}.ci-stats span{gap:4px}.ci-stats b{font-size:17px}.ci-body{padding:13px 15px}.ci-panel .ci-body p{font-size:14px}.ci-foot{padding:11px 14px}.ci-x{width:36px;height:36px;right:6px;top:6px}}
+.library .lookup label{display:flex;align-items:center;position:relative;flex:1;min-width:0}
+.library .lookup{gap:7px;min-width:min(100%,275px)}
+.library .lookup #ci-scope{flex:0 0 auto;font-size:.92rem;color:#dcc9ff;background-color:#201931;border-color:#51406f}
+.dc .ci-deck-query{display:flex;align-items:stretch;gap:8px;min-width:0}
+.dc .ci-deck-query #dc-scope{width:auto;flex:0 0 auto;font-size:.92rem;color:#dcc9ff;background-color:#201931;border-color:#51406f}
+.dc .ci-deck-query #find{flex:1;min-width:0}
+.library .lookup input{min-width:0}
+.ci-kind,.ci-panel p,.ci-panel h3{word-break:normal}
+.ci-panel details[open] p{font-size:14px;color:#dcd2ed}
+.ci-panel summary:focus-visible,.ci-panel a:focus-visible{outline:2px solid #e6d3ff;outline-offset:3px}
+@media(max-width:650px){.library .lookup input{padding-right:5px;font-size:16px}.library .lookup #ci-scope{padding-left:10px}}
+
+.ci-demo [data-ci-rack]:empty{display:none}
+.ci-demo .ci-opts,.ci-deck-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#d4cbe5;font:400 14px/1.4 Inter,system-ui,sans-serif}
+.ci-demo .ci-opts{flex-shrink:0}
+.ci-demo h2{display:block}
+.ci-demo p{line-height:1.5}
+.ci-demo button.ci-secondary,.ci-deck-tools .ci-secondary{padding:10px 14px;border-radius:9px;font:600 14px/1.3 Inter,sans-serif;cursor:pointer}
+.ci-deck-tools{margin:0 0 15px}
+.ci-deck-tools .ci-secondary:hover{background:#362655;border-color:#bc9dfb}
+.ci-deck-tools>span{flex:1}
+.ci-panel .ci-foot .ci-link{font:600 13px/1.4 Inter,sans-serif}
+.ci-panel .ci-heading h3,.ci-panel .ci-body p,.ci-settings p{font-style:normal}
+.ci-panel .ci-heading h3{font-style:italic}
+.ci-demo .ci-sample{text-align:left}
+#listing .row[data-ci] .portrait{cursor:help}
+.ci-private-search{display:flex;align-items:center;gap:8px;flex:1;min-width:min(100%,270px)}
+.ci-private-search .search{min-width:0}
+.ci-private-search .search input{width:100%;min-width:0}
+.ci-private-search #ci-scope{flex:none;width:auto;color:#dcc9ff;background-color:#201931;border-color:#51406f}
+.library .filters:has(.ci-private-search){flex-wrap:wrap}
+@media(max-width:960px){.ci-private-search{flex-basis:100%}.ci-demo .ci-opts{gap:8px}}
+@media(max-width:650px){.ci-demo .ci-opts{flex-shrink:1;font-size:13px}.ci-demo .ci-opts span{flex:1}.ci-demo p{font-size:14px}.ci-demo .ci-opts .ci-secondary{margin:0}.ci-private-search .search input{padding-right:6px}.ci-deck-tools{font-size:13px}}
+
+@media(max-width:960px){
+  .library .filters #ci-coverage{flex:1 0 100%}
+  .library .filters #filter,.library .filters:has(#ci-coverage) #sort{font-size:14px;flex:1 1 132px;min-width:0}
+}
+@media(max-width:550px){
+  .library .filters #group{flex:1 1 175px}
+  .library .filters #rarity{flex:1 1 122px}
+  #cards .line .who .portrait{display:inline-grid;width:34px;height:34px;flex:none}
+  #cards .line .who{gap:7px}
+}
 </style></head>
 <body>
 <header class="mast"><div class="wrap bar">
@@ -547,11 +652,13 @@ dialog.viewer-preview{width:min(1450px,96vw);max-width:96vw;max-height:96dvh}
   </div>
   <div id="collection" hidden>
     <div class="intro"><div><h1>Collection</h1><p id="card-total"></p></div><a class="action hot" href="#decks"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>Build a deck</a></div>
-    <section class="panel library"><div id="tagbar"></div>
+    <section class="ci-demo" aria-label="Card intelligence"><div class="ci-demo-head"><div>
+ <h2>Card intelligence</h2><p>Hover or tap a card to read it. Press <b>I</b> to pin and <b>Esc</b> to close. Choose <b>Effect</b> to search descriptions.</p></div>
+ <div class="ci-opts"><span data-ci-status></span><button type="button" class="ci-secondary" data-ci-settings>Card data</button></div></div><div data-ci-rack></div></section><section class="panel library"><div id="tagbar"></div>
       <div class="filters">
-        <label class="lookup"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6"/></svg><input type="search" placeholder="Search cards" aria-label="Search cards" id="search"></label>
+        <div class="lookup"><select id="ci-scope" aria-label="Search by"><option value="name">Name</option><option value="effect">Effect</option></select><label><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6"/></svg><input type="search" placeholder="Search cards" aria-label="Search cards" id="search"></label></div>
         <select id="rarity" aria-label="Filter by rarity"><option value="">All rarities</option><option>N</option><option>R</option><option>SR</option><option>UR</option></select>
-        <select id="group" aria-label="Filter by type"><option value="">All types</option><option>Main Deck</option><option>Extra Deck</option><option>Monster</option><option>Spell</option><option>Trap</option><option>Fusion</option><option>Synchro</option><option>Xyz</option><option>Link</option><option>Ritual</option><option>Custom</option></select>
+        <select id="group" aria-label="Filter by type or description"><option value="">All types</option><option value="described">With descriptions</option><option value="quick">Quick reads</option><option value="missing">Missing text</option><option>Main Deck</option><option>Extra Deck</option><option>Monster</option><option>Spell</option><option>Trap</option><option>Fusion</option><option>Synchro</option><option>Xyz</option><option>Link</option><option>Ritual</option><option>Custom</option></select>
         <select id="sort" aria-label="Sort cards"><option>Name A–Z</option><option>Most copies</option></select>
         <button id="clear" class="plain">Clear</button>
       </div>
@@ -563,10 +670,10 @@ dialog.viewer-preview{width:min(1450px,96vw);max-width:96vw;max-height:96dvh}
   <div id="community" hidden></div>
   <div id="decks" hidden>
     <div class="intro"><div><h1>Deck Creator</h1><p>Build a deck for Ziitch to try using the published collection.</p></div></div>
-    <div id="creator"></div>
+    <div class="ci-deck-tools"><button type="button" class="ci-secondary" data-ci-settings>Card data</button><span data-ci-status></span></div><div id="creator"></div>
   </div>
 </main>
-<footer class="wrap"><span>Ziitch · Accelerated Edition</span><span>Master Tracker · v2.6.2</span></footer>
+<footer class="wrap"><span>Ziitch · Accelerated Edition</span><span>Master Tracker · v2.7.0</span></footer>
 <script>
   // Leave a readable recovery screen even if the download ends partway through.
   window.ziitchBoot=setTimeout(function(){
@@ -634,7 +741,7 @@ function deckTools(pool){
   }
   return {check,parse,list,lookup,index,norm};
 }
-function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
+function mountDeck(root,pool,stored,chosen,save,art,viewer=!art,cardReader=null){
   const $=s=>root.querySelector(s);
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const blank=()=>({title:'Untitled deck',author:'',cards:[]});
@@ -652,7 +759,10 @@ function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
     <p id="dc-feedback" role="status"></p>
     <div class="dc-grid">
       <section><header><h2>Card pool</h2><span id="pool-count"></span></header>
-      <div class="dc-filters"><input type="search" id="find" placeholder="Search the collection" aria-label="Search the collection">
+      <div class="dc-filters"><div class="ci-deck-query" style="grid-column:1/-1">
+        ${cardReader?'<select id="dc-scope" aria-label="Search by" data-ci-deck-filter><option value="name">Name</option><option value="effect">Effect</option></select>':''}
+        <input type="search" id="find" placeholder="Search the collection" aria-label="Search the collection">
+      </div>
       <select aria-label="Card type" id="kind">${['All types','Main Deck','Extra Deck','Monster','Spell','Trap','Fusion','Synchro','Xyz','Link','Ritual','Custom'].map(t=>opt(t,t)).join('')}</select>
       <select aria-label="Rarity" id="grade">${['All rarities','N','R','SR','UR'].map(t=>opt(t,t)).join('')}</select></div>
       <div id="dc-cards"></div></section>
@@ -672,12 +782,17 @@ function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
     say(ok?msg:'Local save unavailable. Use Export list to keep a copy before leaving.');
     options();
   }
+  const scope=$('#dc-scope');
   function renderPool(){
+    const effects=scope?.value==='effect';
+    const search=$('#find'),label=effects?'Search effects':'Search the collection';
+    search.placeholder=label;
+    search.setAttribute('aria-label',label);
     const q=norm($('#find').value),t=$('#kind').value,r=$('#grade').value;
     const used=new Map(d.cards.map(c=>[norm(c.name),c.qty]));
     const filtered=[];
     pool.forEach((c,i)=>{
-      if(q&&!norm(c.name).includes(q))return;
+      if(q&&!(effects?cardReader.effect(c.name,q):norm(c.name).includes(q)))return;
       if(r!=='All rarities'&&!c.rarities.includes(r))return;
       if(t!=='All types'&&!(t==='Main Deck'&&!c.extra||t==='Extra Deck'&&c.extra||t==='Monster'&&!['Spell','Trap','Custom'].includes(c.type)||c.type===t))return;
       filtered.push(i);
@@ -685,7 +800,7 @@ function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
     $('#pool-count').textContent=filtered.length.toLocaleString('en-US')+(filtered.length===1?' card':' cards');
     $('#dc-cards').innerHTML=filtered.slice(0,limit).map(i=>{
       const c=pool[i],left=Math.max(0,c.qty-(used.get(norm(c.name))||0));
-      return btn('add:'+i,face(c)+rowName(c)+`<span class="dc-left">${left} left</span><strong>+</strong>`,'dc-add',left<=0?'disabled':'');
+      return btn('add:'+i,face(c)+rowName(c)+`<span class="dc-left">${left} left</span><strong>+</strong>`,'dc-add',`data-ci="${esc(c.name)}" ${left<=0?'aria-disabled="true"':''}`);
     }).join('')+(filtered.length>limit?btn('more','Show more','dc-more'):'')+(filtered.length?'':'<p>There are no matching cards.</p>');
   }
   function renderList(){
@@ -696,7 +811,7 @@ function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
       const rows=d.cards.map((c,i)=>{
         if(c.extra!==extra)return '';
         const card=lookup(c.name);
-        return `<div class="dc-entry">${card?face(card):''}<span class="dc-label"><b>${esc(c.name)}</b>${card?.type==='Custom'?btn('move:'+i,'Move to '+(extra?'Main':'Extra')):''}</span>
+        return `<div class="dc-entry" data-ci="${esc(c.name)}" tabindex="0">${card?face(card):''}<span class="dc-label"><b>${esc(c.name)}</b>${card?.type==='Custom'?btn('move:'+i,'Move to '+(extra?'Main':'Extra')):''}</span>
         ${btn('minus:'+i,'−','','aria-label="Remove one '+esc(c.name)+'"')}<b>${c.qty}</b>${btn('plus:'+i,'+','',(!card||card.qty<=c.qty?'disabled ':'')+'aria-label="Add one '+esc(c.name)+'"')}</div>`;
       }).join('');
       return `<header><h2>${extra?'Extra Deck':'Main Deck'}</h2><b>${extra?v.extra+' / 15':v.main+' / 40–60'}</b></header><div class="dc-scroll">${rows||`<p>${extra?'Fusion, Synchro, Xyz and Link cards go here.':'Select a card from the pool to add it.'}</p>`}</div>`;
@@ -733,9 +848,14 @@ function mountDeck(root,pool,stored,chosen,save,art,viewer=!art){
   }
   $('#saves').onchange=e=>select(+e.target.value);
   for(const id of ['title','author'])$('#'+id).oninput=e=>{d[id]=e.target.value;persist()};
-  for(const id of ['find','kind','grade'])$('#'+id).oninput=()=>{limit=32;renderPool();$('#dc-cards').scrollTop=0};
+  function filterPool(){limit=32;renderPool();$('#dc-cards').scrollTop=0}
+  for(const id of ['find','kind','grade'])$('#'+id).oninput=filterPool;
+  if(scope){
+    scope.oninput=filterPool;
+    scope.addEventListener('ci-reference',()=>{if(scope.value==='effect'&&$('#find').value.trim())filterPool()});
+  }
   root.onclick=async e=>{
-    const button=e.target.closest('[data-do]');if(!button||button.disabled)return;
+    const button=e.target.closest('[data-do]');if(!button||button.disabled||button.getAttribute('aria-disabled')==='true')return;
     const [act,id]=button.dataset.do.split(':'),i=+id;
     if(act==='close')return modal.close();
     if(act==='import')return importPanel();
@@ -1084,7 +1204,7 @@ function deckShowcase(pool,tools,art){
       <p class="cs-muted">${owner?'Check off each card as you build in Master Duel. Select a card name to copy it.':'Select a card name to copy it.'} Check the current banlist in the game.</p>
       <div class="cs-tools"><button type="button" data-cs="copy-list">Copy list</button><button type="button" data-cs="copy-code">Copy deck code</button>${owner?'<b class="cs-count" aria-live="polite">0 / '+(v.main+v.extra)+' built</b>':''}</div>
       <div role="status" class="cs-feedback"></div>
-      <div class="cs-rows">${[false,true].map(x=>`<h3>${x?'Extra':'Main'} Deck <span>${x?v.extra:v.main}</span></h3>${deck.cards.map((c,i)=>c.extra!==x?'':`<div class="cs-entry">${owner?`<input type="checkbox" data-qty="${c.qty}" aria-label="Built ${esc(c.name)}">`:''}${face(c)}<button type="button" data-cs="name" data-row="${i}" title="Copy card name">${esc(c.name)}</button><b>×${c.qty}</b></div>`).join('')||'<p>None</p>'}`).join('')}</div>
+      <div class="cs-rows">${[false,true].map(x=>`<h3>${x?'Extra':'Main'} Deck <span>${x?v.extra:v.main}</span></h3>${deck.cards.map((c,i)=>c.extra!==x?'':`<div class="cs-entry" data-ci="${esc(c.name)}" tabindex="0">${owner?`<input type="checkbox" data-qty="${c.qty}" aria-label="Built ${esc(c.name)}">`:''}${face(c)}<button type="button" data-cs="name" data-row="${i}" title="Copy card name">${esc(c.name)}</button><b>×${c.qty}</b></div>`).join('')||'<p>None</p>'}`).join('')}</div>
    </div>`;
  };
  function bind(container,deck,desk){
@@ -1191,8 +1311,12 @@ function startViewer(){
   const grade=r=>`<span class="grade ${r}">${r}</span>`;
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const preview=window.parent!==window&&new URLSearchParams(location.search).get('preview')==='1';
+  const reader=installCardReader(cardBriefs);
   function draw(data){
     unmount();
+    reader.onchange=null;
+    reader.setCollection(data.cards);
+    reader.bind();
     const {cards,wins,losses,earned,redeemed,limit,vault}=data;
     const {norm,lookup}=deckTools(cards);
     const diff=changesFor(cards);let tag='All cards';
@@ -1236,10 +1360,13 @@ function startViewer(){
     function list(reset=true){
       if(reset)count=48;
       const q=norm($('#search').value),r=$('#rarity').value,t=$('#group').value,order=$('#sort').value;
-      const rows=cards.filter(c=>matchUpdate(diff.map.get(c.name),tag)&&(!q||namesByCard.get(c).includes(q))&&(!r||c.rarities.includes(r))&&
-        (!t||t===c.type||t==='Main Deck'&&!c.extra||t==='Extra Deck'&&c.extra||t==='Monster'&&!['Spell','Trap','Custom'].includes(c.type)));
+      const effects=$('#ci-scope').value==='effect';
+      $('#search').placeholder=effects?'Search effects':'Search cards';
+      $('#search').setAttribute('aria-label',$('#search').placeholder);
+      const rows=cards.filter(c=>matchUpdate(diff.map.get(c.name),tag)&&(!q||(effects?reader.effect(c.name,q):namesByCard.get(c).includes(q)))&&(!r||c.rarities.includes(r))&&
+        (!t||t==='described'&&reader.has(c.name)||t==='quick'&&reader.quick(c.name)||t==='missing'&&!reader.has(c.name)||t===c.type||t==='Main Deck'&&!c.extra||t==='Extra Deck'&&c.extra||t==='Monster'&&!['Spell','Trap','Custom'].includes(c.type)));
       if(order!=='Name A–Z')rows.sort((a,b)=>b.owned-a.owned);
-      $('#cards').innerHTML=rows.slice(0,count).map(c=>`<div class="line">
+      $('#cards').innerHTML=rows.slice(0,count).map(c=>`<div class="line" data-ci="${esc(c.name)}" role="button" tabindex="0" aria-label="Read ${esc(c.name)}">
         <div class="who">${art(norm(c.name),c.rarities[0])}<span><b>${esc(c.name)}${recent?changeLabel(diff.map.get(c.name)):''}</b><small>${c.type} · ${c.extra?'Extra Deck':'Main Deck'}</small></span></div>
         <div class="grades">${c.rarities.map(g=>`<span>${grade(g)}${c.rarities.length>1?`<small>×${num(c.copies[grades.indexOf(g)])}</small>`:''}</span>`).join('')}</div>
         <b>${num(c.owned)}</b><span>${c.qty}</span></div>`).join('')||'<p>No matching cards. Try a different name or clear the filters.</p>';
@@ -1250,8 +1377,10 @@ function startViewer(){
       tag='All cards';$('#tagbar').innerHTML=recent?pillFilters(tag):'';
       $('#search').value='';$('#rarity').value=r;$('#sort').value=order;$('#group').value='';list();
     }
-    $('#clear').onclick=()=>filter();
+    $('#clear').onclick=()=>{$('#ci-scope').value='name';filter()};
     $('#more').onclick=()=>{count+=60;list(false)};
+    $('#ci-scope').oninput=()=>list();
+    reader.onchange=()=>{if(['described','missing'].includes($('#group').value)||$('#ci-scope').value==='effect')list()};
     for(const id of ['search','group','sort','rarity'])$('#'+id).oninput=()=>list();
 
     $('#tiers').onclick=e=>{const t=e.target.closest('[data-tier]');if(t){filter(t.dataset.tier);location.hash='collection'}};
@@ -1274,11 +1403,12 @@ function startViewer(){
           if(failed||localStorage.getItem(store)!==revision){unsavedDeck=true;return false}
           const text=JSON.stringify({decks,selected});localStorage.setItem(store,text);revision=text;unsavedDeck=false;return true;
         }catch{unsavedDeck=true;return false}
-      },art,true);
+      },art,true,reader);
       if(failed)set('dc-feedback','Browser drafts unavailable. Use Export list to keep a copy.');
       editor=true;
     }
     function route(){
+      reader.hide();
       dismissGallery();
       const page=['#collection','#decks','#community'].includes(location.hash)?location.hash:'#overview';
       for(const name of ['#overview','#collection','#decks','#community'])$(name).hidden=name!==page;
@@ -1427,6 +1557,298 @@ function startViewer(){
     update();
   }
 }
+const cardBriefs=[{"name":"\"A\" Cell Incubator","kind":"Continuous Spell","cid":7315,"tag":"Counter bank","brief":"Whenever an effect removes any number of A-Counters, bank one here. If Incubator is destroyed, spread its counters across face-up monsters."},{"name":"\"A\" Cell Recombination Device","kind":"Quick-Play Spell","cid":12653,"tag":"Graveyard setup","brief":"Pick a face-up monster and send an Alien from your Deck to the GY. Put that Alien’s Level in A-Counters on the target. On a later Main Phase of yours, banish this Spell from your GY to search an Alien."},{"name":"\"A\" Cell Scatter Burst","kind":"Quick-Play Spell","cid":6994,"tag":"Counter setup","brief":"Trade a face-up Alien you control for as many A-Counters as its Level. Split them between your opponent’s face-up monsters however you like."},{"name":"\"Infernoble Arms - Durendal\"","kind":"Equip Spell","cid":15287,"tag":"Warrior search","brief":"While equipped, fetch a FIRE Warrior of Level 5 or less, then destroy Durendal. If the equipped monster going to the GY takes Durendal with it, you can revive a qualifying Warrior and only Special Summon Warriors for the rest of the turn. Choose one effect per turn."},{"name":"30,000-Year White Turtle","kind":"Aqua · Normal","attr":"WATER","level":"Level 5","atk":1250,"def":2100,"wiki":"30%2C000-Year_White_Turtle","tag":"Normal monster","brief":"No monster effect. Its 2,100 DEF is the stronger stat. A standard Tribute Summon takes one monster."},{"name":"7 Completed","kind":"Equip Spell","cid":4806,"tag":"Machine boost","brief":"Equip to a Machine and choose which stat to raise. The equipped monster gets 700 more ATK or 700 more DEF."},{"name":"A Bao A Qu, the Lightless Shadow","kind":"Fiend · Link · Effect","attr":"DARK","level":"Link 4","atk":2800,"def":null,"cid":20786,"tag":"Removal or revival","brief":"During a Main Phase, discard a card to destroy a card on the field or temporarily banish this monster to revive a LIGHT or DARK monster. Your Standby Phase lets you cycle cards based on the variety of monster types in your GY."},{"name":"A Feather of the Phoenix","kind":"Normal Spell","cid":6266,"tag":"Recover a draw","brief":"Discard a card and pick a card in your graveyard to put on top of your Deck. This sets up your next draw."},{"name":"A Man with Wdjat","kind":"Spellcaster · Effect","attr":"DARK","level":"Level 4","atk":1600,"def":1600,"cid":5518,"tag":"Scout a set card","brief":"Peek at one of your opponent’s Set cards when you Normal Summon this monster and again during each of your Standby Phases. Leave the card where it was."},{"name":"A Rival Appears!","kind":"Normal Trap","cid":6443,"tag":"Match a level","brief":"Choose an opposing face-up monster. You can bring a monster of that same Level out of your hand with a Special Summon."},{"name":"A-Team: Trap Disposal Unit","kind":"Machine · Effect","attr":"FIRE","level":"Level 2","atk":300,"def":400,"cid":6202,"tag":"Stop a trap","brief":"When your opponent activates a Trap Card, you can Tribute this face-up Machine to cancel that activation and destroy the Trap."},{"name":"A.I. Challenge You","kind":"Continuous Trap","wiki":"A.I._Challenge_You","tag":"Battle protection","brief":"Each card you control cuts opposing monsters’ ATK by 100. When your @Ignister battles, your opponent can’t respond through the Damage Step. If it’s destroyed in battle, you can revive another 2,300 ATK Cyberse once per turn."},{"name":"A.I. Meet You","kind":"Normal Spell","cid":16021,"tag":"Search an @Ignister","brief":"Show a 2,300 ATK Cyberse in your hand or Extra Deck and search an @Ignister with its Attribute. Only Cyberse monster effects can be activated afterward this turn. Special Summon the revealed name before the End Phase or take 2,300 damage."},{"name":"A.I. Shadow","kind":"Continuous Trap","cid":14878,"tag":"Draw attacks","brief":"Give your @Ignister 800 ATK and force opposing monsters to attack it if possible. You can draw one if an opposing effect sends this face-up Trap from your back row to the GY or banishment."},{"name":"A.I.'s Ritual","kind":"Ritual Spell","cid":14863,"tag":"Ritual summon","brief":"Ritual Summon a Cyberse by offering @Ignisters from hand or field whose combined Levels meet or beat its Level. Controlling an @Ignister at activation also lets you banish them from your GY as materials."},{"name":"A.I.dle Reborn","kind":"Quick-Play Spell","cid":14861,"tag":"Revive an @Ignister","brief":"Bring back an @Ignister from your GY, then stick to Cyberse Special Summons this turn. When two monsters battle, this Spell in the GY and a card in hand can be banished to recover another A.I. Spell or Trap."},{"name":"A.I.Q","kind":"Continuous Trap","cid":15059,"tag":"Limit link summons","brief":"Requires an @Ignister on your field. Each player gets one Link Summon per turn. During your Standby Phase, Tribute a Link Monster to keep this Trap in play."},{"name":"A/D Changer","kind":"Warrior · Effect","attr":"LIGHT","level":"Level 1","atk":100,"def":100,"cid":8936,"tag":"Change position","brief":"Banish this Warrior from your graveyard to switch the battle position of a monster on the field."},{"name":"Abaki","kind":"Fiend · Effect","attr":"FIRE","level":"Level 4","atk":1700,"def":1100,"cid":6937,"tag":"Burn both players","brief":"If battle destroys Abaki and sends it to the GY, each player loses 500 LP as effect damage."},{"name":"Abominable Chamber of the Unchained","kind":"Normal Trap","cid":14697,"tag":"Unchained extender","brief":"Special Summon an Unchained monster from your hand or graveyard. If a card effect destroys this Set Trap, you can summon an Unchained monster from the Deck instead."},{"name":"Abomination's Prison","kind":"Normal Spell","cid":14681,"tag":"Unchained search","brief":"Find any Unchained card in your Deck. If this Spell is destroyed by an effect while Set, you can bring an Unchained monster straight out of the Deck."},{"name":"Absolute Crusader","kind":"Warrior · Effect","attr":"EARTH","level":"Level 4","atk":1800,"def":1200,"cid":9653,"tag":"High-level removal","brief":"A Level 5 or higher Special Summon makes this face-up Warrior Tribute itself to destroy the qualifying monsters just summoned. That includes your own summons."},{"name":"Super Polymerization","kind":"Quick-Play Spell","cid":7445,"tag":"Fusion removal","brief":"Discard a card to Fusion Summon using monsters on either side of the field. Neither player can chain a response. Check your Extra Deck for a Fusion that can use an opponent’s monster."},{"name":"Baronne de Fleur","kind":"Warrior · Synchro · Effect","attr":"WIND","level":"Level 10","atk":3000,"def":2400,"cid":16386,"tag":"Negate or destroy","brief":"Once on your turn, you can destroy one card on the field. Baronne also has one activation negate per stay on the field, with destruction. During a Standby Phase, it can return to the Extra Deck to revive a Level 9 or lower monster."},{"name":"Divine Arsenal AA-ZEUS - Sky Thunder","kind":"Machine · Xyz · Effect","attr":"LIGHT","level":"Rank 12","atk":3000,"def":3000,"cid":15524,"tag":"Board wipe","brief":"After an Xyz monster battles, you can overlay ZEUS on one of your Xyz monsters that turn. Detach two materials as a Quick Effect to send every other card on the field to the GY. This bypasses destruction protection."},{"name":"Diabellstar the Black Witch","kind":"Spellcaster · Effect","attr":"DARK","level":"Level 7","atk":2500,"def":2000,"cid":19148,"tag":"Set a Sinful Spoils","brief":"Send another card from your hand or field to the GY to bring Diabellstar out of your hand. A Normal or Special Summon lets you Set a Sinful Spoils Spell or Trap directly from the Deck."},{"name":"Hanewata","kind":"Fairy · Tuner · Effect","attr":"LIGHT","level":"Level 1","atk":200,"def":300,"cid":7661,"tag":"Prevent burn","brief":"Discard Hanewata as a Quick Effect to prevent effect damage to you for the rest of this turn. Battle damage still gets through."},{"name":"Polymerization","kind":"Normal Spell","cid":4837,"tag":"Fusion summon","brief":"Combine the listed materials from your hand or field to bring out a Fusion Monster from your Extra Deck. You can mix materials from both places."},{"name":"Book of Moon","kind":"Quick-Play Spell","cid":5432,"tag":"Interrupt a play","brief":"Turn a face-up monster face-down in Defense Position. This can cut off an attack or stop a monster from being used for a Synchro, Xyz or Link Summon. Link Monsters can’t be flipped this way."},{"name":"Blue-Eyes White Dragon","kind":"Dragon · Normal","attr":"LIGHT","level":"Level 8","atk":3000,"def":2500,"cid":4007,"tag":"Normal monster","brief":"No monster effect. This Level 8 Dragon brings 3,000 ATK and works with cards that specifically call for Blue-Eyes White Dragon."},{"name":"Dark Magician","kind":"Spellcaster · Normal","attr":"DARK","level":"Level 7","atk":2500,"def":2100,"cid":4041,"tag":"Normal monster","brief":"No monster effect. Its exact name matters for Dark Magician support and for Fusion Monsters that list it as material."},{"name":"Cyber Dragon","kind":"Machine · Effect","attr":"LIGHT","level":"Level 5","atk":2100,"def":1600,"cid":6390,"tag":"Free summon","brief":"If your opponent has a monster and you have none, you can Special Summon Cyber Dragon from your hand. You still have your Normal Summon."},{"name":"Cyber End Dragon","kind":"Machine · Fusion · Effect","attr":"LIGHT","level":"Level 10","atk":4000,"def":2800,"cid":6397,"tag":"Piercing damage","brief":"Fuse three Cyber Dragons. When Cyber End attacks a defending monster, the opponent takes the difference if its 4,000 ATK beats that monster’s DEF."},{"name":"Decode Talker","kind":"Cyberse · Link · Effect","attr":"DARK","level":"Link 3","atk":2300,"def":null,"cid":13036,"tag":"Target protection","brief":"Gain 500 ATK for each monster this points to. To stop an opponent’s activation that targets your cards, Tribute one of your monsters in an arrow zone to negate the activation and destroy the card."},{"name":"Destructive Daruma Karma Cannon","kind":"Normal Trap","cid":18034,"tag":"Flip the board","brief":"Flip as many monsters as possible into face-down Defense Position. After a successful flip, each player with face-up monsters left must send all of their remaining face-up monsters to the GY."},{"name":"Magic Cylinder","kind":"Normal Trap","cid":5124,"tag":"Reflect an attack","brief":"Stop an opponent’s attack and deal effect damage to them equal to the attacking monster’s ATK. The attacker stays on the field."},{"name":"Torrential Tribute","kind":"Normal Trap","cid":5114,"tag":"Summon response","brief":"When a monster is Summoned, you can wipe out every monster on the field. Your own monsters are caught in the blast too."},{"name":"Sangan","kind":"Fiend · Effect","attr":"DARK","level":"Level 3","atk":1000,"def":600,"cid":4054,"tag":"Search a monster","brief":"When Sangan goes from the field to the GY, find a monster with 1,500 ATK or less in your Deck. You can’t activate effects with the fetched card’s name for the rest of that turn."},{"name":"Linkuriboh","kind":"Cyberse · Link · Effect","attr":"DARK","level":"Link 1","atk":300,"def":null,"cid":13346,"tag":"Weaken an attacker","brief":"Tribute Linkuriboh when an opposing monster attacks to drop its ATK to zero for the turn. A Level 1 monster on your field can be Tributed to revive Linkuriboh as a Quick Effect."},{"name":"Number 101: Silent Honor ARK","kind":"Aqua · Xyz · Effect","attr":"WATER","level":"Rank 4","atk":2100,"def":1000,"cid":10933,"tag":"Steal as material","brief":"Detach two materials to absorb an opposing Special Summoned monster in face-up Attack Position as material. Detach one material to protect this face-up Xyz from destruction."},{"name":"Elemental HERO Phoenix Enforcer","kind":"Warrior · Fusion · Effect","attr":"FIRE","level":"Level 6","atk":2100,"def":1200,"cid":6655,"tag":"Battle protection","brief":"Fuse Elemental HERO Avian and Burstinatrix. Phoenix Enforcer survives battle even against a stronger attacker, though you can still take damage."},{"name":"Forbidden Chalice","kind":"Quick-Play Spell","cid":8213,"tag":"Effect interruption","brief":"Give a face-up monster 400 more ATK and switch off its effects until the end of the turn. Plan around the boosted attack value."},{"name":"Cyber Twin Dragon","kind":"Machine · Fusion · Effect","attr":"LIGHT","level":"Level 8","atk":2800,"def":2100,"cid":6396,"tag":"Double attack","brief":"A Fusion of two Cyber Dragons. This monster gets a second attack in the same Battle Phase."},{"name":"Mystical Space Typhoon","kind":"Quick-Play Spell","cid":4909,"tag":"Back row removal","brief":"Destroy a Spell or Trap on the field. A card that was already activated can still resolve unless it needs to stay on the field."},{"name":"Compulsory Evacuation Device","kind":"Normal Trap","cid":5914,"tag":"Return to hand","brief":"Bounce a monster from the field to its owner’s hand. Extra Deck monsters return to the Extra Deck. You can also rescue one of your own monsters."},{"name":"Enemy Controller","kind":"Quick-Play Spell","cid":5505,"tag":"Position or control","brief":"Either switch the position of a face-up opposing monster, or Tribute one of your monsters to take control of an opponent’s face-up monster until the End Phase."},{"name":"Black Luster Soldier","kind":"Warrior · Ritual","attr":"EARTH","level":"Level 8","atk":3000,"def":2500,"cid":4370,"tag":"Ritual monster","brief":"A 3,000 ATK Ritual Monster with no additional monster effect. Black Luster Ritual is one way to bring it out."},{"name":"Baby Dragon","kind":"Dragon · Normal","attr":"WIND","level":"Level 3","atk":1200,"def":700,"cid":4010,"tag":"Normal monster","brief":"No monster effect. Pair this Level 3 Dragon with Time Wizard as the listed materials for Thousand Dragon."},{"name":"Arrow of Regulus","kind":"Quick-Play Spell","cid":22322,"tag":"Negate or destroy","brief":"With Regulus, the Prince of Endymion on your field, destroy an opposing monster that battled this turn or negate a Normal or Quick-Play Spell as it activates. During your Main Phase, banish Arrow from your GY to revive that Regulus or a monster that names it."},{"name":"Cú Chulainn the Awakened","kind":"Warrior · Ritual · Effect","attr":"LIGHT","level":"Level 4","atk":500,"def":1000,"cid":6992,"tag":"Borrow ATK","brief":"Use Emblem of the Awakening for the Ritual Summon. Once per turn, banish a Normal Monster from your GY to add its ATK to this Warrior’s 500 until your next Standby Phase."},{"name":"Damage Vaccine Ω MAX","kind":"Normal Trap","cid":9683,"tag":"Recover damage","brief":"After battle or an effect damages you, recover that many Life Points. You still took the damage, so this can’t save you from a hit that drops you to zero."},{"name":"El Shaddoll Meshachrer","kind":"Machine · Fusion · Effect","attr":"EARTH","level":"Level 10","atk":2800,"def":1000,"cid":22207,"tag":"Protected searcher","brief":"Ignores opposing activated Spells and Traps, plus activated monster effects from lower original Levels or Ranks. Pay 800 LP to search a Shaddoll card or a Void Spell or Trap once per turn. Going to the GY can revive a Shaddoll."},{"name":"Falchionβ","kind":"Machine · Effect","attr":"LIGHT","level":"Level 4","atk":1200,"def":800,"cid":8330,"tag":"Machine support","brief":"Destroy an opposing monster in battle to set up or revive a LIGHT Machine with 1,200 ATK or less. Choose between sending one from the Deck to the GY and Special Summoning one from the GY."},{"name":"Saiba the Soldier Swordsmith","kind":"Warrior · Synchro · Effect","attr":"EARTH","level":"Level 7","atk":2000,"def":1500,"cid":21411,"locale":"ja","tag":"Synchro on their turn","brief":"Revive a Warrior of Level 6 or less with its effects negated. That locks Saiba out of Synchro materials for the turn. In the opponent’s Main Phase, you can Synchro Summon with your monsters, including at least one Warrior."}];
+// Card intelligence reads the current collection. All reference lookups and searches stay local.
+function installCardReader(notes){
+ const norm=n=>String(n).normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase().replace(/[‘’]/g,"'").replace(/ #(?=\d)/g,' ');
+ let rows=new Map(),cacheKey='cards',initialized=false;
+ const local=new Map(notes.map(c=>[norm(c.name),c]));
+ const indexed=new Map();
+ const apiReader={setCollection,bind,has:n=>has(n),quick:n=>local.has(norm(n)),settingsOpen,hide,
+  effect(name,query){
+   const key=norm(name),q=norm(query);
+   if(!indexed.has(key)){
+    const note=local.get(key),extra=ref.get(key);
+    indexed.set(key,norm([note?.tag,note?.brief,extra?.desc].filter(Boolean).join(' ')));
+   }
+   return indexed.get(key).includes(q);
+  }
+ };
+ const el=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!==undefined)e.textContent=label;return e};
+ const source='https://db.ygoprodeck.com/api/v7/cardinfo.php';
+ const link=(name,url)=>{const a=el('a','ci-link',name);a.href=url;a.rel='noreferrer noopener';a.target='_blank';return a};
+ const button=(name,cls,fn)=>{const b=el('button',cls,name);b.type='button';b.onclick=fn;return b};
+ const grades=['N','R','SR','UR'];
+ const styleRank=c=>grades.filter((_,i)=>c.copies[i]>0);
+ const count=c=>c.copies.reduce((x,y)=>x+y,0);
+ function picture(c){
+  const box=el('span','ci-art');box.ariaHidden='true';
+  if(Number.isInteger(c.art)&&c.art>=0&&c.art<4290){
+   const tile=el('span','portrait owned');
+   tile.style.backgroundPosition=(c.art%66*100/65)+'% '+(Math.floor(c.art/66)*100/64)+'%';
+   box.append(tile);
+  }else {box.classList.add('ci-no-picture');box.textContent=c.type==='Synchro'?'✧':c.type==='Spell'?'✦':c.type==='Trap'?'◇':'✶'}
+  return box;
+ }
+ let ref=new Map(),loading=false,dbPromise,cacheState='';
+ const has=(n)=>local.has(norm(n))||ref.has(norm(n));
+ const fields=['name','type','race','desc','attribute','level','atk','def','linkval','scale'];
+ function sanitize(items){
+  if(!Array.isArray(items)||items.length>50000)throw Error('Invalid card list');
+  const matches=new Map();
+  for(const x of items){
+   if(typeof x?.name!=='string'||x.name.length>190||typeof x.desc!=='string'||!x.desc.trim()||x.desc.length>9000||typeof x.type!=='string'||x.type.length>90)continue;
+   const id=norm(x.name),c=rows.get(id);if(!c||matches.has(id))continue;
+   if((c.type==='Spell')!==(x.type==='Spell Card')||(c.type==='Trap')!==(x.type==='Trap Card'))continue;
+   if(['Fusion','Synchro','Xyz','Link','Ritual'].includes(c.type)&&!x.type.toLowerCase().includes(c.type.toLowerCase()))continue;
+   const record={};
+   for(const f of fields){
+    const v=x[f];
+    if(typeof v==='string'&&v.length<=(f==='desc'?9000:190)||Number.isSafeInteger(v))record[f]=v;
+   }
+   matches.set(id,record);
+  }
+  if(!matches.size)throw Error('No matching cards');
+  return matches;
+ }
+ function database(){
+   return dbPromise??=new Promise((ok,no)=>{
+     const req=indexedDB.open('ziitch-ci-personal-reference-v1',1);
+     req.onupgradeneeded=()=>req.result.createObjectStore('reference');
+     req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onblocked=()=>no(Error());
+   });
+ }
+ async function cached(op,payload,id=cacheKey){
+   const db=await database();
+   return new Promise((ok,no)=>{
+    const tx=db.transaction('reference',op==='get'?'readonly':'readwrite'),store=tx.objectStore('reference');
+    const req=op==='put'?store.put(payload,id):store[op](id);
+    tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=()=>no(Error());
+   });
+ }
+ const settings=el('dialog','ci-settings');settings.setAttribute('aria-label','Card reference');
+ const status=el('div','ci-status');status.setAttribute('role','status');
+ const input=el('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
+ const load=button('Load from YGOPRODeck','ci-primary',()=>importCards());
+ const file=button('Open a JSON file','ci-secondary',()=>input.click());
+ const forget=button('Remove saved reference','ci-secondary',async()=>{
+   const ticket=++version;
+   try{await cached('delete');if(ticket!==version)return;cacheState='Saved card reference removed.'}catch{if(ticket!==version)return;cacheState='Could not confirm removal of the browser copy.'}
+   ref.clear();refresh();
+ });
+ const closeSettings=button('Done','ci-secondary',()=>settings.close());
+ function refresh(notify=true){
+   const ready=Array.from(rows.keys()).filter(has).length;
+   const line=ready.toLocaleString('en-US')+' of '+rows.size.toLocaleString('en-US')+' cards with descriptions';
+   document.querySelectorAll('[data-ci-status]').forEach(x=>x.textContent=line);
+   status.textContent=loading?'Loading card details…':line+'. '+cacheState;
+   load.disabled=file.disabled=loading||!rows.size;forget.hidden=loading||ref.size===0;
+   document.querySelectorAll('[data-ci]').forEach(mark);
+   if(!loading&&notify){
+     indexed.clear();
+     apiReader.onchange?.();
+     document.querySelectorAll('[data-ci-deck-filter]').forEach(control=>control.dispatchEvent(new Event('ci-reference')));
+   }
+ }
+ let version=0;
+ async function importCards(f){
+  if(loading||!rows.size)return;
+  const ticket=++version;loading=true;refresh();
+  try{
+   let obj;
+   if(f){if(f.size>100*1024*1024)throw Error();obj=JSON.parse(await f.text())}
+   else{
+    const r=await fetch(source,{credentials:'omit',cache:'default',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});
+    if(!r.ok)throw Error();obj=await r.json();
+   }
+   if(ticket!==version)return;
+   const matches=sanitize(Array.isArray(obj)?obj:obj.data);
+   if(matches.size<Array.from(rows.keys()).filter(k=>ref.has(k)).length){cacheState='That file covers fewer cards. The current reference was kept.';return}
+   ref=matches;
+   try{await cached('put',Array.from(ref.values()));if(ticket!==version)return;cacheState='Matching cards saved in this browser.'}
+   catch{if(ticket!==version)return;cacheState='Available in this tab only. Browser storage is unavailable.'}
+  }catch{
+   if(ticket!==version)return;
+   cacheState=f?'No compatible reference found. Pick the cardinfo JSON from YGOPRODeck.':'The download failed. You can save the linked JSON file and open it here. Your offline summaries still work.';
+  }finally{if(ticket===version){loading=false;input.value='';refresh()}}
+ }
+ input.onchange=()=>{if(input.files[0])importCards(input.files[0])};
+ const actions=el('div','ci-actions'); actions.append(load,file,forget,closeSettings);
+ settings.append(el('div','ci-kicker','CARD INTELLIGENCE'),el('h2','','Card reference'),
+  el('p','','The tracker includes '+notes.length+' original summaries. To search more effects, load the free YGOPRODeck catalog once in this browser. You can also open a saved cardinfo JSON file.'),
+  el('p','','The download requests the whole catalog without sending your collection or deck. Only matching details are saved on this device. After adding cards, load again to look for new matches.'),
+  el('p','','Text may differ from Master Duel. Check rulings and banlist limits in the game. Deck cap shows up to three copies you own.'),
+  link('Open cardinfo JSON',source),status,actions,input);
+ document.body.append(settings);
+ function settingsOpen(){hide();if(!settings.open)settings.showModal()}
+
+ const box=el('section','ci-panel');box.id='ci-reader';box.hidden=true;
+ box.setAttribute('aria-label','Card details');box.tabIndex=-1;
+ const pop=typeof box.showPopover==='function';if(pop)box.popover='manual';
+ let pointerX=null,anchor=null,pinned=false,hideJob,showJob,over=null,previousAria,press=null;
+ const targets='[data-ci]';
+ function hide(returnFocus=false){
+  clearTimeout(hideJob);clearTimeout(showJob);over=null;
+  if(!anchor)return;
+  const old=anchor;anchor=null;pinned=false;
+  if(pop&&box.matches(':popover-open'))box.hidePopover();
+  box.hidden=true;box.remove();
+  if(previousAria===null)old.removeAttribute('aria-describedby');else old.setAttribute('aria-describedby',previousAria);
+  old.classList.remove('ci-current');
+  if(returnFocus&&old.isConnected)old.focus({preventScroll:true});
+  clearTimeout(showJob);
+ }
+ function info(c,details){
+  const id=norm(c.name),note=local.get(id),api=ref.get(id),isMagic=c.type==='Spell'||c.type==='Trap';
+  const gradeList=styleRank(c),best=gradeList.at(-1);
+  const title=el('div','ci-title');
+  const head=el('div','ci-heading');
+  const rarity=el('span','ci-grade',gradeList.join(' / '));rarity.dataset.grade=best;
+  const tagline=el('div','ci-kicker');tagline.append(rarity,el('span','',c.type==='Custom'?'Collection':c.type+' · '+(['Link','Fusion','Synchro','Xyz'].includes(c.type)?'Extra Deck':'Main Deck')));
+  const kind=note?.kind||(api?(isMagic?[api.race,c.type].filter(Boolean).join(' '):[api.race,api.type.replace(' Monster','').replace('XYZ','Xyz')].filter(Boolean).join(' · ')):c.type);
+  const level=note?.level||(api?.linkval?'Link '+api.linkval:api?.level!=null?(c.type==='Xyz'?'Rank ':'Level ')+api.level:'');
+  const basic=[note?.attr||api?.attribute,level,kind,api?.scale!=null?'Scale '+api.scale:null].filter(Boolean);
+  title.append(tagline,el('h3','',c.name),el('div','ci-kind',basic.join(' · ')));
+  head.append(picture(c),title);box.replaceChildren(head);
+  if(details){
+    const close=button('×','ci-x',()=>hide(true));close.setAttribute('aria-label','Close card details');box.append(close);
+  }
+  const stats=el('div','ci-stats');
+  for(const [label,value] of [['ATK',note?.atk??api?.atk],['DEF',note?.def??api?.def],['OWNED',count(c)],['DECK CAP',Math.min(3,count(c))]]){
+   if(value==null||label==='DEF'&&c.type==='Link')continue;
+   const pair=el('span');pair.append(el('small','',label),el('b','',value===-1?'?':value));stats.append(pair)
+  }
+  box.append(stats);
+  const body=el('div','ci-body');
+  body.append(el('div','ci-section',note?.tag|| (api?'Reference text':'Card reference')));
+  const para=el('p','',note?.brief||api?.desc||(ref.size?(details?'No saved match. Refresh Card data for new cards or check the official database.':'No reliable match in this reference. Pin this card for a link to the official database.'):'This card has no offline summary yet. Load the optional reference for more descriptions.'));
+  if(!details&&!note&&api&&api.desc.length>360){para.textContent=api.desc.slice(0,345).replace(/\s+\S*$/,'')+'…'}
+  body.append(para);
+  if(details&&note&&api){const fold=el('details'),sum=el('summary','','Read reference text');fold.append(sum,el('p','',api.desc));fold.ontoggle=()=>position();body.append(fold)}
+  const footer=el('div','ci-foot');footer.append(el('span','',note?'Ziitch · Quick read':api?'YGOPRODeck · Reference':'Card details'));
+  if(details){
+   if(!api&&!note)footer.append(button('Card data','ci-link',settingsOpen));
+   if(note?.cid)footer.append(link(note.locale==='ja'?'Official card (JP)':'Official card', 'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale='+(note.locale||'en')+'&cid='+note.cid));
+   else if(note?.wiki)footer.append(link('Yugipedia','https://yugipedia.com/wiki/'+note.wiki));
+   else footer.append(link('Look up card','https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&stype=1&request_locale=en&keyword='+encodeURIComponent(c.name)));
+  }else footer.append(el('span','',document.activeElement?.matches('input,textarea')?'Click picture to pin':'Press I to pin'));
+  box.append(body,footer);
+ }
+ function position(){
+  if(!anchor||!anchor.isConnected||anchor.getClientRects().length===0){hide();return}
+  const a=anchor.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
+  const vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  const clamp=(v,max)=>Math.max(10,Math.min(v,max-10));
+  const fallback=pointerX!==null&&pointerX>vw*.5?clamp(pointerX-w-22,vw-w):clamp((pointerX??(a.left+a.width*.54))+22,vw-w);
+  const x=vw<640?(vw-w)/2:a.right+w+14<vw-8?a.right+10:a.left>w+20?a.left-w-10:fallback;
+  const y=vw<640?vh-h-10:clamp(a.top+a.height/2-h*.36,vh-h);
+  box.style.left=Math.round(x)+'px';box.style.top=Math.round(y)+'px';
+ }
+ function show(a,lock=false,focus=false){
+  if(!a?.isConnected||a.closest('[hidden]')||settings.open||document.body.classList.contains('recording')||document.body.classList.contains('stage'))return;
+  const c=rows.get(norm(a.dataset.ci));if(!c)return;
+  hide();anchor=a;pinned=lock;previousAria=a.getAttribute('aria-describedby');
+  a.classList.add('ci-current');a.setAttribute('aria-describedby',box.id);
+  box.classList.toggle('ci-lock',lock);box.setAttribute('role',lock?'dialog':'tooltip');info(c,lock);
+  (a.closest('dialog[open]')||document.body).append(box);box.hidden=false;
+  if(pop)box.showPopover();
+  box.scrollTop=0;position();
+  if(focus)box.focus({preventScroll:true});
+ }
+ function schedule(a,ms){
+   if(pinned||!a)return;
+   clearTimeout(hideJob);clearTimeout(showJob);over=a;
+   if(anchor!==a)showJob=setTimeout(()=>{if(a===over&&!pinned)show(a)},ms);
+ }
+ function leave(){clearTimeout(showJob);over=null;if(!pinned){clearTimeout(hideJob);hideJob=setTimeout(hide,180)}}
+ document.addEventListener('pointerover',e=>{
+   if(e.pointerType==='touch'||pinned)return;
+   if(box.contains(e.target)){clearTimeout(hideJob);return}
+   const a=e.target.closest(targets);if(a&&a!==e.relatedTarget?.closest?.(targets)){pointerX=e.clientX;schedule(a,145)}
+ });
+ document.addEventListener('pointerout',e=>{
+   if(pinned||e.pointerType==='touch')return;
+   const t=e.target.closest(targets)||e.target.closest('#ci-reader');
+   if(t&&!t.contains(e.relatedTarget)&&!box.contains(e.relatedTarget))leave();
+ });
+ document.addEventListener('focusin',e=>{
+   if(box.contains(e.target))return;
+   if(pinned&&e.target!==anchor)hide();
+   const a=e.target.closest(targets);if(a&&e.target.matches(':focus-visible')){pointerX=null;schedule(a,50)}else if(!pinned)leave()
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&settings.open){e.stopImmediatePropagation();return}
+  if(e.key==='Escape'&&anchor){e.preventDefault();e.stopImmediatePropagation();hide(true);return}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+  const a=e.target.closest(targets);
+  if(e.key.toLowerCase()==='i'&&(a||anchor||over)){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(pinned)hide(true);else show(over||anchor||a,true,true);return
+  }
+  if(a&&a.matches('[role="button"],.cs-entry,.dc-entry')&&e.target===a&&['Enter',' '].includes(e.key)){e.preventDefault();show(a,true,true)}
+ },true);
+ document.addEventListener('pointerdown',e=>{
+  press=e.pointerType;
+  if(!box.contains(e.target)&&!anchor?.contains(e.target))hide();
+ },true);
+ document.addEventListener('click',e=>{
+  if(box.contains(e.target))return;
+  const a=e.target.closest(targets);
+  if(!a)return;
+  const icon=e.target.closest('.portrait,.ci-art,.ci-lens');
+  const read=a.matches('.line,.ci-sample,.dc-entry,.cs-entry')&&!e.target.closest('[data-do],input,button,label,a');
+  if(read||icon||a.matches('.ci-sample')){
+    pointerX=e.detail?e.clientX:null;
+    e.stopImmediatePropagation();e.preventDefault();
+    if(pinned&&anchor===a)hide();else show(a,true,e.detail===0||press==='touch');
+  }else hide()
+ },true);
+ box.addEventListener('click',e=>{if(!pinned)show(anchor,true)});
+ document.addEventListener('scroll',e=>{if(!box.contains(e.target)&&!pinned)hide()},true);
+ window.addEventListener('resize',()=>{if(pinned)position();else hide()});
+ window.addEventListener('hashchange',()=>hide());
+ document.addEventListener('close',e=>{if(e.target.contains(anchor))hide()},true);
+ function mark(node){node.classList.toggle('ci-ready',has(node.dataset.ci))}
+ const auto=new MutationObserver(changes=>{
+  if(anchor&&!anchor.isConnected)hide();
+  for(const m of changes)for(const n of m.addedNodes)if(n.nodeType===1){
+   if(n.matches(targets))mark(n);n.querySelectorAll(targets).forEach(mark)
+  }
+ });
+ auto.observe(document.body,{childList:true,subtree:true});
+ // Rebind controls after the tracker renders a new page. Listeners live on
+ // the document once and never write to the tracker or to its drafts.
+ function bind(){
+ document.querySelectorAll('[data-ci-settings]').forEach(b=>b.onclick=settingsOpen);
+ for(const rack of document.querySelectorAll('[data-ci-rack]')){
+  rack.replaceChildren();
+  for(const name of ['Super Polymerization','Divine Arsenal AA-ZEUS - Sky Thunder','Hanewata','Destructive Daruma Karma Cannon']){
+   const c=rows.get(norm(name));if(!c)continue;
+   const b=button('','ci-sample');b.dataset.ci=name;
+   const wrap=el('span');wrap.append(el('b','',name),el('small','',local.get(norm(name))?.tag));
+   b.append(picture(c),wrap);rack.append(b);
+  }
+ }
+ refresh(false);
+ }
+ function setCollection(cards,profile=''){
+   hide();
+   const nextKey=profile?'cards-'+profile:'cards';
+   const switched=!initialized||nextKey!==cacheKey;
+   rows=new Map(cards.map(c=>[norm(c.name),c]));
+   indexed.clear();
+   if(switched){
+     cacheKey=nextKey;initialized=true;version++;loading=false;ref=new Map();cacheState='';
+     const ticket=version;
+     cached('get').then(list=>{
+       if(!list||ticket!==version)return;
+       ref=sanitize(list);cacheState='Using this browser’s saved reference.';refresh();
+     }).catch(()=>{});
+   }
+ }
+ return apiReader;
+}
+
 startViewer();
 // Decorative SVGs are separate from all navigation, hit testing and the public snapshot.
 function sideArt(){
